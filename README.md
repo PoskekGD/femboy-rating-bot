@@ -1,5 +1,5 @@
 # Femboy rating bot
-## A simple discord bot that adds a command `/rating howfemboy <@user>"`` ispired by heist
+## A simple discord bot that adds a command `/rating howfemboy <@user>"` inspired by heist
 ### Warning
 Do **not** share your config.json file with anyone, because it grants the access to your bot
 ### How to set it up?
