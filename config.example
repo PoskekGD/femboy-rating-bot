@@ -1,4 +1,5 @@
 {
+  "configFormat": 0,
   "token": "YOUR_BOT_TOKEN_HERE",
   "clientId": "YOUR_APPLICATION_ID_HERE",
   "defaultMin": 0,
