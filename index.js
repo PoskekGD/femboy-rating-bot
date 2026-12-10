@@ -23,7 +23,7 @@ const client = new Client({
 
 // Define "/rating howfemboy <user>"
 // Integration types: 0 = GUILD_INSTALL, 1 = USER_INSTALL
-// // Contexts: 0 = GUILD, 1 = BOT_DM, 2 = PRIVATE_CHANNEL (DMs & Group DMs)
+// Contexts: 0 = GUILD, 1 = BOT_DM, 2 = PRIVATE_CHANNEL (DMs & Group DMs)
 const commands = [
   {
     ...new SlashCommandBuilder()
@@ -33,6 +33,17 @@ const commands = [
         subcommand
           .setName('howfemboy')
           .setDescription('Check how much of a femboy someone is')
+          .addUserOption((option) =>
+            option
+              .setName('user')
+              .setDescription('The user to rate')
+              .setRequired(true)
+          )
+      )
+      .addSubcommand((subcommand) =>
+        subcommand
+          .setName('howtsundere')
+          .setDescription('Check how much of a tsundere someone is')
           .addUserOption((option) =>
             option
               .setName('user')
@@ -69,10 +80,7 @@ client.once('ready', () => {
 client.on('interactionCreate', async (interaction) => {
   if (!interaction.isChatInputCommand()) return;
 
-  if (
-    interaction.commandName === 'rating' &&
-    interaction.options.getSubcommand() === 'howfemboy'
-  ) {
+  if (interaction.commandName === 'rating') {
     const targetUser = interaction.options.getUser('user');
     const config = loadConfig();
 
@@ -87,7 +95,7 @@ client.on('interactionCreate', async (interaction) => {
     const randomValue = Math.random() * (max - min) + min;
     const formattedNum = randomValue.toFixed(2);
 
-    await interaction.reply(`${targetUser} is **${formattedNum}%** a femboy.`);
+    await interaction.reply(`${targetUser} is **${formattedNum}%** a ${interaction.options.getSubcommand().slice(3)}.`);
   }
 });
 
